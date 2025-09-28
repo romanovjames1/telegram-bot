@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+} 
+
+// model users
+model User {
+  id Int @id @default(autoincrement())
+  username String?
+  userId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Answer Answer[]
+}
+
+model Test {
+  id Int @id @default(autoincrement())
+  title String 
+  keyword  String
+  description String?
+  category String 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Question Question[]
+  Answer Answer[]
+}
+
+model Question {
+  id Int @id @default(autoincrement())
+  test Test @relation(fields: [test_id], references: [id])
+  test_id Int
+  text String
+  option Option? @relation(fields: [correct_option_id], references: [id])
+  correct_option_id Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Answer Answer[]
+}
+
+model Option {
+  id Int @id @default(autoincrement())
+  question_id Int
+  option_text String
+  option_label Options
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Question Question[]
+  Answer Answer[]
+}
+
+model Answer {
+  id Int @id  @default(autoincrement())
+  question Question @relation(fields: [question_id], references: [id])
+  question_id Int 
+  test Test @relation(fields: [test_id], references: [id])
+  test_id Int 
+  option Option @relation(fields: [option_id], references: [id])
+  option_id Int
+  user User @relation(fields: [user_id], references: [id])
+  user_id Int
+  is_correct Boolean 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Info {
+  id Int @id  @default(autoincrement())
+  keyword String
+  text String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Options {
+  A 
+  B
+  C 
+  D
+}
+
+
