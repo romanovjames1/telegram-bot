@@ -54,6 +54,7 @@ export class BotService {
 
 /test_start - test yechishni boshlash
 /testlar - barcha testlarni olish 
+/tavsiya - natijalarga qarab tavsiya berish
 /adminAdd - test yoki savol qo'shish
 /addInfo - ma'lumot qo'shish uchun
 /kalit_sozlar - admin uchun kalit so'zlar
@@ -606,7 +607,7 @@ Bu amallar adminlar uchun.
   @Command('support')
   async sendMessageToAdmin(@Ctx() ctx: MyContext) {
     await this.setStep(ctx, 'WAITING_FOR_RESPONSE_TO_ADMIN');
-    ctx.reply('send something to an admin:');
+    ctx.reply('Adminga nimadir yozing:');
   }
 
   @Hears(/.*/)
